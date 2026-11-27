@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --legacy-peer-deps
 COPY . .
+ENV NEXT_PUBLIC_GITHUB_USERNAME=MrRakyan
 RUN npm run build
 
 # Stage 2: Production Runner
@@ -19,6 +20,3 @@ COPY --from=builder /app/next.config.mjs ./
 
 EXPOSE 3000
 CMD ["npm", "run", "start"]
-COPY . .
-ENV NEXT_PUBLIC_GITHUB_USERNAME=MrRakyan
-RUN npm run build
